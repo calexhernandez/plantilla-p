@@ -1,1 +1,32 @@
 Get-Content "C:\Java\ModulabWildFly\wildfly\standalone\log\server.log" -Tail 120 | Select-String -Pattern ":2[4-9]:|:30:|ERROR|WARN|timeout|OutOfMemory"
+
+
+
+
+& "C:\Java\jdk-11.0.26.4-hotspot\bin\jstat.exe" -gcutil 10676 1000 10
+
+
+
+1..30 | ForEach-Object {
+    $t = Get-Date -Format "HH:mm:ss"
+    $p1 = (Get-Process -Id 10676).CPU
+    $p2 = (Get-Process -Id 8404).CPU
+    Start-Sleep -Seconds 2
+    $d1 = [math]::Round(((Get-Process -Id 10676).CPU - $p1) / 2 * 100, 1)
+    $d2 = [math]::Round(((Get-Process -Id 8404).CPU - $p2) / 2 * 100, 1)
+    "$t | WildFly(10676): $d1% | MultiOnline(8404): $d2%"
+}
+
+
+Add-MpPreference -ExclusionPath "C:\Java\ModulabWildFly\wildfly\standalone\log", "C:\Java\ModulabWildFly\wildfly\standalone\tmp"
+
+
+
+
+
+
+
+
+
+
+
