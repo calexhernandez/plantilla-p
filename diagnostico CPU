@@ -1,32 +1,66 @@
-Get-Content "C:\Java\ModulabWildFly\wildfly\standalone\log\server.log" -Tail 120 | Select-String -Pattern ":2[4-9]:|:30:|ERROR|WARN|timeout|OutOfMemory"
+PS C:\Windows\system32> Get-Content "C:\Java\ModulabWildFly\wildfly\standalone\log\server.log" -Tail 120 | Select-String -Pattern ":2[4-9]:|:30:|ERROR|WARN|timeout|OutOfMemory"
+Get-Content : Cannot find path 'C:\Java\ModulabWildFly\wildfly\standalone\log\server.log' because it does not exist.
+At line:1 char:1
++ Get-Content "C:\Java\ModulabWildFly\wildfly\standalone\log\server.log ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Java\Modulab...\log\server.log:String) [Get-Content], ItemNotFoundEx
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
 
-
-
-
-& "C:\Java\jdk-11.0.26.4-hotspot\bin\jstat.exe" -gcutil 10676 1000 10
-
-
-
-1..30 | ForEach-Object {
-    $t = Get-Date -Format "HH:mm:ss"
-    $p1 = (Get-Process -Id 10676).CPU
-    $p2 = (Get-Process -Id 8404).CPU
-    Start-Sleep -Seconds 2
-    $d1 = [math]::Round(((Get-Process -Id 10676).CPU - $p1) / 2 * 100, 1)
-    $d2 = [math]::Round(((Get-Process -Id 8404).CPU - $p2) / 2 * 100, 1)
-    "$t | WildFly(10676): $d1% | MultiOnline(8404): $d2%"
-}
-
-
-Add-MpPreference -ExclusionPath "C:\Java\ModulabWildFly\wildfly\standalone\log", "C:\Java\ModulabWildFly\wildfly\standalone\tmp"
-
-
-
-
-
-
-
-
-
-
-
+PS C:\Windows\system32>
+PS C:\Windows\system32>
+PS C:\Windows\system32> & "C:\Java\jdk-11.0.26.4-hotspot\bin\jstat.exe" -gcutil 10676 1000 10
+sun.jvmstat.monitor.MonitorException: 10676 not found
+        at jdk.internal.jvmstat/sun.jvmstat.perfdata.monitor.protocol.local.PerfDataBuffer.<init>(PerfDataBuffer.java:84)
+        at jdk.internal.jvmstat/sun.jvmstat.perfdata.monitor.protocol.local.LocalMonitoredVm.<init>(LocalMonitoredVm.java:68)
+        at jdk.internal.jvmstat/sun.jvmstat.perfdata.monitor.protocol.local.MonitoredHostProvider.getMonitoredVm(MonitoredHostProvider.java:77)
+        at jdk.jcmd/sun.tools.jstat.Jstat.logSamples(Jstat.java:107)
+        at jdk.jcmd/sun.tools.jstat.Jstat.main(Jstat.java:70)
+Caused by: java.lang.IllegalArgumentException: Could not map vmid to user name
+        at java.base/jdk.internal.perf.Perf.attach(Native Method)
+        at java.base/jdk.internal.perf.Perf.attachImpl(Perf.java:272)
+        at java.base/jdk.internal.perf.Perf.attach(Perf.java:202)
+        at jdk.internal.jvmstat/sun.jvmstat.perfdata.monitor.protocol.local.PerfDataBuffer.<init>(PerfDataBuffer.java:64)
+        ... 4 more
+PS C:\Windows\system32>
+>> 1..30 | ForEach-Object {
+>>     $t = Get-Date -Format "HH:mm:ss"
+>>     $p1 = (Get-Process -Id 10676).CPU
+>>     $p2 = (Get-Process -Id 8404).CPU
+>>     Start-Sleep -Seconds 2
+>>     $d1 = [math]::Round(((Get-Process -Id 10676).CPU - $p1) / 2 * 100, 1)
+>>     $d2 = [math]::Round(((Get-Process -Id 8404).CPU - $p2) / 2 * 100, 1)
+>>     "$t | WildFly(10676): $d1% | MultiOnline(8404): $d2%"
+>> }
+>>
+18:35:28 | WildFly(10676): 377.3% | MultiOnline(8404): 22.7%
+18:35:31 | WildFly(10676): 197.7% | MultiOnline(8404): 28.9%
+18:35:33 | WildFly(10676): 161.7% | MultiOnline(8404): 24.2%
+18:35:35 | WildFly(10676): 74.2% | MultiOnline(8404): 36.7%
+18:35:37 | WildFly(10676): 123.4% | MultiOnline(8404): 22.7%
+18:35:39 | WildFly(10676): 85.2% | MultiOnline(8404): 38.3%
+18:35:41 | WildFly(10676): 87.5% | MultiOnline(8404): 32%
+18:35:43 | WildFly(10676): 89.8% | MultiOnline(8404): 21.9%
+18:35:45 | WildFly(10676): 97.7% | MultiOnline(8404): 32%
+18:35:47 | WildFly(10676): 101.6% | MultiOnline(8404): 37.5%
+18:35:49 | WildFly(10676): 125.8% | MultiOnline(8404): 32.8%
+18:35:51 | WildFly(10676): 86.7% | MultiOnline(8404): 41.4%
+18:35:53 | WildFly(10676): 116.4% | MultiOnline(8404): 33.6%
+18:35:55 | WildFly(10676): 91.4% | MultiOnline(8404): 38.3%
+18:35:57 | WildFly(10676): 110.9% | MultiOnline(8404): 32%
+18:35:59 | WildFly(10676): 116.4% | MultiOnline(8404): 32%
+18:36:01 | WildFly(10676): 96.9% | MultiOnline(8404): 35.9%
+18:36:03 | WildFly(10676): 112.5% | MultiOnline(8404): 38.3%
+18:36:06 | WildFly(10676): 67.2% | MultiOnline(8404): 36.7%
+18:36:08 | WildFly(10676): 121.1% | MultiOnline(8404): 39.8%
+18:36:10 | WildFly(10676): 101.6% | MultiOnline(8404): 35.2%
+18:36:12 | WildFly(10676): 181.2% | MultiOnline(8404): 39.1%
+18:36:14 | WildFly(10676): 197.7% | MultiOnline(8404): 31.2%
+18:36:16 | WildFly(10676): 43% | MultiOnline(8404): 42.2%
+18:36:18 | WildFly(10676): 46.1% | MultiOnline(8404): 39.8%
+18:36:20 | WildFly(10676): 29.7% | MultiOnline(8404): 40.6%
+18:36:22 | WildFly(10676): 32% | MultiOnline(8404): 39.1%
+18:36:24 | WildFly(10676): 36.7% | MultiOnline(8404): 39.1%
+18:36:26 | WildFly(10676): 385.9% | MultiOnline(8404): 25%
+18:36:28 | WildFly(10676): 229.7% | MultiOnline(8404): 38.3%
+PS C:\Windows\system32>
