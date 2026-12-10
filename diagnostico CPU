@@ -1,3 +1,47 @@
-Get-CimInstance Win32_Process -Filter "Name = 'java.exe'" | Select-Object ProcessId, @{Name="RAM_MB";Expression={[math]::Round($_.WorkingSetSize / 1MB, 0)}}, CommandLine | Format-List
+PS C:\Windows\system32> Get-CimInstance Win32_Process -Filter "Name = 'java.exe'" | Select-Object ProcessId, @{Name="RAM_MB";Expression={[math]::Round($_.WorkingSetSize / 1MB, 0)}}, CommandLine | Format-List
 
 
+ProcessId   : 10676
+RAM_MB      : 5143
+CommandLine : "C:\Java\jdk-11.0.26.4-hotspot\bin\java"  -server -Dprogram.name=standalone.bat -Xms512M -Xmx8192M
+              -XX:MaxMetaspaceSize=512M -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman
+              -Djava.awt.headless=true -DJTAEnvironmentBean.xaAssumeRecoveryComplete=true
+              -Dnashorn.args=--no-deprecation-warning -Djboss.node.name=INT01
+              --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED
+              --add-exports=java.naming/com.sun.jndi.url.ldap=ALL-UNNAMED
+              --add-exports=java.naming/com.sun.jndi.url.ldaps=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED
+              --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED
+              --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED
+              --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+              --add-opens=java.management/javax.management=ALL-UNNAMED
+              --add-opens=java.naming/javax.naming=ALL-UNNAMED
+              "-Dorg.jboss.boot.log.file=C:\Java\ModulabWildFly\wildfly\standalone\log\server.log"    "-Dlogging.config
+              uration=file:C:\Java\ModulabWildFly\wildfly\standalone\configuration/logging.properties"       -jar
+              "C:\java\ModulabWildFly\wildfly\jboss-modules.jar"              -mp
+              "C:\java\ModulabWildFly\wildfly\modules"       org.jboss.as.standalone
+              "-Djboss.home.dir=C:\java\ModulabWildFly\wildfly"
+              -Djboss.server.base.dir=C:\Java\ModulabWildFly\wildfly\standalone --server-config=standalone-full.xml
+
+ProcessId   : 8404
+RAM_MB      : 368
+CommandLine : "java"    -DMR_VERSION=2 -Djetty.home=.\webserver  -Dfile.encoding=UTF-8 -client   -classpath .;".\lib\ex
+              t\maco\macorefimpl.jar";;;".\lib\java8\WSJetty9.jar;.\lib\ConnectorPersistence.jar";".\lib\ext\javadb\*";
+              ".\lib\ext\hapi-0.5beta\hapi-0.5beta.jar;.\lib\ext\hapi-0.5beta\*";".\lib\testing\jgraph.jar";".\webserve
+              r\lib\*";".\webserver\lib\apache-jsp\*";".\webserver\lib\jndi\*";".\webserver\lib\ext\*";".\webserver\lib
+              \annotations\*";".\webserver\lib\websocket\*";".\lib\ext\jersey\jaxrs-ri-2.27\jaxrs-ri\api\*";".\lib\ext\
+              jersey\jaxrs-ri-2.27\jaxrs-ri\ext\*";".\lib\ext\jersey\jaxrs-ri-2.27\jaxrs-ri\lib\*";".\lib\ext\jackson\*
+              ";".\lib\ext\bouncy\bcprov-jdk15on-1.50.jar";;".\lib\ModulabGoldClient2.jar";".\lib\ext\oracle\classes12.
+              jar";".\lib\MultiOnlineCORE.jar;.\lib\MultiOnlineINSTRUMENTS.jar;.\lib\MultiOnlineHOSTS.jar";".\lib\ext\c
+              ommons-discovery.jar;.\lib\ext\commons-logging.jar;.\lib\ext\commons-net-1.3.0.jar";".\lib\ext\log4j2\*";
+              ".\lib\ext\minijbcl.jar";".\lib\ext\comm.jar";".\lib\ext\axis\tools.jar;.\lib\ext\axis\jaxrpc.jar;.\lib\e
+              xt\axis\saaj.jar;.\lib\ext\axis\axis-ant.jar;.\lib\ext\axis\axis.jar;.\lib\ext\axis\wsdl4j-1.5.1.jar;.\li
+              b\ext\axis\activation.jar";".\lib\webservices\turri.jar;.\webserver\webapps\axis\WEB-INF\lib\dirayalocal.
+              jar;.\webserver\webserver\axis\WEB-INF\lib\saptries.jar;.\webserver\webapps\axis\WEB-INF\lib\dirayalocal.
+              jar;.\webserver\webapps\axis\WEB-INF\lib\sgp.jar";;
+              "com.systelab.modulabgold.client.multionline.ModulabMultiOnlineHTMLApp" PORTAL https://localhost/ HL7
+              Promed01.
+
+
+
+PS C:\Windows\system32>
+PS C:\Windows\system32>
