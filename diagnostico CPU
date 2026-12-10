@@ -1,22 +1,14 @@
+$archivo = "C:\cpu_log.txt"
+$fin = (Get-Date).AddMinutes(30)
+"Inicio de monitoreo: $(Get-Date)" | Out-File -FilePath $archivo -Encoding UTF8
 
-
-$muestras = Get-Counter '\Process(*)\% Processor Time' -SampleInterval 2 -MaxSamples 15
-$muestras.CounterSamples | Where-Object {$_.InstanceName -notin '_total','idle'} | Group-Object InstanceName | Select-Object Name, @{Name="Pico_Max_CPU";Expression={[math]::Round(($_.Group.CookedValue | Measure-Object -Maximum).Maximum, 1)}} | Sort-Object Pico_Max_CPU -Descending | Select-Object -First 8 | Format-Table -AutoSize
-
-
-Get-Counter '\Processor(_Total)\% Processor Time', '\Memory\Available MBytes' | Select-Object -ExpandProperty CounterSamples | Select-Object Path, @{Name="Valor";Expression={[math]::Round($_.CookedValue, 1)}} | Format-Table -AutoSize
-
-
-
-Get-MpComputerStatus | Select-Object FullScanInProgress, QuickScanInProgress, RealTimeProtectionEnabled, QuickScanEndTime
-
-
-
-
-
-
-
-
-
-
-
+while ((Get-Date) -lt $fin) {
+    $hora = Get-Date -Format "HH:mm:ss"
+    $muestra = Get-Counter '\Processor(_Total)\% Processor Time', '\Process(*)\% Processor Time' -ErrorAction SilentlyContinue
+    $total = [math]::Round(($muestra.CounterSamples | Where-Object {$_.Path -like '*processor(_total)*'}).CookedValue, 1)
+    $top = $muestra.CounterSamples | Where-Object {$_.Path -like '*\process(*' -and $_.InstanceName -notin '_total','idle'} | Sort-Object CookedValue -Descending | Select-Object -First 3 | ForEach-Object { "$($_.InstanceName)($([math]::Round($_.CookedValue,1)))" }
+    "$hora | Total_CPU: $total% | Top3: $($top -join ', ')" | Out-File -FilePath $archivo -Append -Encoding UTF8
+    Start-Sleep -Seconds 1
+}
+"Fin de monitoreo: $(Get-Date)" | Out-File -FilePath $archivo -Append -Encoding UTF8
+Write-Host "Monitoreo finalizado. Archivo guardado en $archivo"
