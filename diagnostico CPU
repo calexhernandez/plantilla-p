@@ -1,0 +1,9 @@
+
+
+
+(Get-Counter '\Process(*)\% Processor Time').CounterSamples | Where-Object {$_.InstanceName -notin '_total','idle'} | Sort-Object CookedValue -Descending | Select-Object -First 8 InstanceName, @{Name="CPU_Uso";Expression={[math]::Round($_.CookedValue, 1)}} | Format-Table -AutoSize
+
+
+Get-WinEvent -FilterHashtable @{LogName='System','Application'; Level=2; StartTime=(Get-Date).AddMinutes(-10)} -MaxEvents 10 -ErrorAction SilentlyContinue | Format-Table TimeCreated, ProviderName, Message -Wrap
+
+
