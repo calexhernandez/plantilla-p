@@ -1,4 +1,2 @@
 .
-
-
-icacls "C:\Program Files\PostgreSQL\17\data" /grant "NETWORK SERVICE":(OI)(CI)F /T
+"C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > C:\respaldo_qa.sql
