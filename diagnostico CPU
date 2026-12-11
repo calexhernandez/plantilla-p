@@ -1,74 +1,139 @@
-
-
-from flask import Flask, request, jsonify
-import socketio
-import threading
-
-app = Flask(__name__)
-
-# ⚙️ Configuración del WebSocket
-SOCKET_URL = 'http://socket-handle-tests-uat.amadita.com:30008'  # Cambia por el host real
-USERNAME = ''
-PASSWORD = ''
-
-# Cliente Socket.IO persistente
-sio = socketio.Client(ssl_verify=False, logger=True, engineio_logger=True)
-
-# Eventos WebSocket
-@sio.event
-def connect():
-    print("✅ WebSocket conectadoo")
-
-@sio.event
-def disconnect():
-    print("🔌 WebSocket desconectado")
-
-@sio.event
-def connect_error(data):
-    print("❌ Error de conexión:", data)
-
-@sio.on("order_sent")
-def on_order_sent(data):
-    print("📩 Respuesta desde WebSocket:")
-    print(data)
-
-# Conexión WebSocket en un hilo separado para no bloquear Flask
-def conectar_websocket():
-    try:
-        sio.connect(
-            SOCKET_URL,
-            transports=['websocket'],
-            auth={'username': USERNAME, 'password': PASSWORD}
-        )
-        sio.wait()  # Mantiene la conexión abierta
-    except Exception as e:
-        print("❌ Fallo al conectar al WebSocket:", str(e))
-
-# Iniciar conexión WebSocket en segundo plano
-threading.Thread(target=conectar_websocket, daemon=True).start()
-
-# ✅ Ruta HTTP para Mirth
-@app.route('/receive', methods=['POST'])
-def recibir_desde_mirth():
-    payload = request.get_json()
-    if not payload:
-        return jsonify({'error': 'No se recibió JSON'}), 400
-
-    print("📥 JSON recibido de Mirth:")
-    print(payload)
-
-    if sio.connected:
-        sio.emit("send_order", payload)
-        print("📤 Enviado a WebSocket")
-        #@sio.on("order_sent")
-        #def on_order_sent(data):
-        #    print("📩 Respuesta desde WebSocket:")
-        #    print(data)        
-        return jsonify({'status': 'enviado'}), 200
-    else:
-        print("❌ WebSocket no conectado")
-        return jsonify({'error': 'WebSocket no conectado'}), 500
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0',port=9000,debug=True)
-    
+[
+  {
+    "namespace": "default",
+    "kill_retry_time": 100,
+    "windowsHide": true,
+    "username": "pv-admin-promed02",
+    "treekill": true,
+    "automation": true,
+    "pmx": true,
+    "instance_var": "NODE_APP_INSTANCE",
+    "max_restarts": 5,
+    "watch": false,
+    "autorestart": true,
+    "autostart": true,
+    "vizion": true,
+    "merge_logs": true,
+    "restart_delay": 1000,
+    "env": {
+      "flask-app": "{}",
+      "PM2_HOME": "C:\\Users\\pv-admin-promed02\\.pm2",
+      "FLASK_ENV": "production",
+      "windir": "C:\\Windows",
+      "USERPROFILE": "C:\\Users\\pv-admin-promed02",
+      "USERNAME": "pv-admin-promed02",
+      "USERDOMAIN_ROAMINGPROFILE": "LABAMADITA",
+      "USERDOMAIN": "LABAMADITA",
+      "USERDNSDOMAIN": "LABAMADITA.LOCAL",
+      "TMP": "C:\\Users\\PVB491~1\\AppData\\Local\\Temp",
+      "TEMP": "C:\\Users\\PVB491~1\\AppData\\Local\\Temp",
+      "SystemRoot": "C:\\Windows",
+      "SystemDrive": "C:",
+      "PWD": "C:/endpointPython",
+      "PUBLIC": "C:\\Users\\Public",
+      "PSModulePath": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+      "PROMPT": "$P$G",
+      "ProgramW6432": "C:\\Program Files",
+      "ProgramFiles(x86)": "C:\\Program Files (x86)",
+      "ProgramFiles": "C:\\Program Files",
+      "ProgramData": "C:\\ProgramData",
+      "PROCESSOR_REVISION": "0601",
+      "PROCESSOR_LEVEL": "15",
+      "PROCESSOR_IDENTIFIER": "Intel64 Family 15 Model 6 Stepping 1, GenuineIntel",
+      "PROCESSOR_ARCHITECTURE": "AMD64",
+      "PM2_USAGE": "CLI",
+      "PM2_JSON_PROCESSING": "true",
+      "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+      "Path": "C:\\Java\\jdk-11.0.26.4-hotspot\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\nodejs\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Python\\Python313\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Python\\Launcher\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\pv-admin-promed02\\AppData\\Roaming\\npm",
+      "OS": "Windows_NT",
+      "NUMBER_OF_PROCESSORS": "6",
+      "LOGONSERVER": "\\\\SRV_ADDS_01",
+      "LOCALAPPDATA": "C:\\Users\\pv-admin-promed02\\AppData\\Local",
+      "HOMEPATH": "\\Users\\pv-admin-promed02",
+      "HOMEDRIVE": "C:",
+      "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+      "ComSpec": "C:\\Windows\\system32\\cmd.exe",
+      "COMPUTERNAME": "ML-QA-01",
+      "CommonProgramW6432": "C:\\Program Files\\Common Files",
+      "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+      "CommonProgramFiles": "C:\\Program Files\\Common Files",
+      "APPDATA": "C:\\Users\\pv-admin-promed02\\AppData\\Roaming",
+      "ALLUSERSPROFILE": "C:\\ProgramData",
+      "unique_id": "d9742b19-95cc-4778-8c19-0a154ca4503a"
+    },
+    "log_date_format": "YYYY-MM-DD HH:mm Z",
+    "node_args": [
+      "/c",
+      "powershell.exe",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File"
+    ],
+    "exec_interpreter": "cmd.exe",
+    "cwd": "C:/endpointPython",
+    "name": "flask-app",
+    "pm_exec_path": "C:\\endpointPython\\start.ps1",
+    "pm_cwd": "C:\\endpointPython",
+    "exec_mode": "fork_mode",
+    "pm_out_log_path": "C:\\endpointPython\\logs\\out.log",
+    "pm_err_log_path": "C:\\endpointPython\\logs\\err.log",
+    "pm_pid_path": "C:\\Users\\pv-admin-promed02\\.pm2\\pids\\flask-app-0.pid",
+    "km_link": false,
+    "vizion_running": false,
+    "NODE_APP_INSTANCE": 0,
+    "flask-app": "{}",
+    "PM2_HOME": "C:\\Users\\pv-admin-promed02\\.pm2",
+    "FLASK_ENV": "production",
+    "windir": "C:\\Windows",
+    "USERPROFILE": "C:\\Users\\pv-admin-promed02",
+    "USERNAME": "pv-admin-promed02",
+    "USERDOMAIN_ROAMINGPROFILE": "LABAMADITA",
+    "USERDOMAIN": "LABAMADITA",
+    "USERDNSDOMAIN": "LABAMADITA.LOCAL",
+    "TMP": "C:\\Users\\PVB491~1\\AppData\\Local\\Temp",
+    "TEMP": "C:\\Users\\PVB491~1\\AppData\\Local\\Temp",
+    "SystemRoot": "C:\\Windows",
+    "SystemDrive": "C:",
+    "PWD": "C:/endpointPython",
+    "PUBLIC": "C:\\Users\\Public",
+    "PSModulePath": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+    "PROMPT": "$P$G",
+    "ProgramW6432": "C:\\Program Files",
+    "ProgramFiles(x86)": "C:\\Program Files (x86)",
+    "ProgramFiles": "C:\\Program Files",
+    "ProgramData": "C:\\ProgramData",
+    "PROCESSOR_REVISION": "0601",
+    "PROCESSOR_LEVEL": "15",
+    "PROCESSOR_IDENTIFIER": "Intel64 Family 15 Model 6 Stepping 1, GenuineIntel",
+    "PROCESSOR_ARCHITECTURE": "AMD64",
+    "PM2_USAGE": "CLI",
+    "PM2_JSON_PROCESSING": "true",
+    "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+    "Path": "C:\\Java\\jdk-11.0.26.4-hotspot\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\nodejs\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Python\\Python313\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Python\\Launcher\\;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\pv-admin-promed02\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\pv-admin-promed02\\AppData\\Roaming\\npm",
+    "OS": "Windows_NT",
+    "NUMBER_OF_PROCESSORS": "6",
+    "LOGONSERVER": "\\\\SRV_ADDS_01",
+    "LOCALAPPDATA": "C:\\Users\\pv-admin-promed02\\AppData\\Local",
+    "HOMEPATH": "\\Users\\pv-admin-promed02",
+    "HOMEDRIVE": "C:",
+    "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+    "ComSpec": "C:\\Windows\\system32\\cmd.exe",
+    "COMPUTERNAME": "ML-QA-01",
+    "CommonProgramW6432": "C:\\Program Files\\Common Files",
+    "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+    "CommonProgramFiles": "C:\\Program Files\\Common Files",
+    "APPDATA": "C:\\Users\\pv-admin-promed02\\AppData\\Roaming",
+    "ALLUSERSPROFILE": "C:\\ProgramData",
+    "unique_id": "d9742b19-95cc-4778-8c19-0a154ca4503a",
+    "status": "online",
+    "pm_uptime": 1752452366123,
+    "axm_actions": [],
+    "axm_monitor": {},
+    "axm_options": {},
+    "axm_dynamic": {},
+    "created_at": 1752452366123,
+    "restart_time": 0,
+    "unstable_restarts": 0,
+    "version": "N/A"
+  }
+]
