@@ -1,2 +1,31 @@
-.
-"C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > C:\respaldo_qa.sql
+
+
+
+home = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313
+include-system-site-packages = false
+version = 3.13.5
+executable = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313\python.exe
+command = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313\python.exe -m venv C:\endpointConsultaExtracciones\venv
+
+
+home = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313
+include-system-site-packages = false
+version = 3.13.5
+executable = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313\python.exe
+command = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313\python.exe -m venv C:\endpointConsultaXML\venv
+
+
+
+
+home = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313
+include-system-site-packages = false
+version = 3.13.5
+executable = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313\python.exe
+command = C:\Users\pv-admin-promed02\AppData\Local\Programs\Python\Python313\python.exe -m venv C:\endpointPython\venv
+
+
+
+
+
+
+
