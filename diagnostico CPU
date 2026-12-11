@@ -1,7 +1,5 @@
 
 
-Get-ChildItem "F:\endpointConsultaExtracciones\venv\Lib\site-packages\*.dist-info" | Select-Object Name
 
 
-pip freeze > requirements.txt
-
+Get-ChildItem "F:\endpointConsultaXML\venv\Lib\site-packages\*.dist-info" | Select-Object Name
