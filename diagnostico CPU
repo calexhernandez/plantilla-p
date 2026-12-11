@@ -1,1 +1,4 @@
 .
+
+
+icacls "C:\Program Files\PostgreSQL\17\data" /grant "NETWORK SERVICE":(OI)(CI)F /T
