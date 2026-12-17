@@ -1,6 +1,50 @@
+PS C:\Windows\system32>
+>>
+>>
+>>
+>>
+>> Get-MpPerformanceReport -Path C:\defender_trace.etl -TopFiles 15 -TopExtensions 10
+
+
+TopFiles
+========
+
+Count TotalDuration MinDuration AverageDuration MaxDuration MedianDuration Path
+----- ------------- ----------- --------------- ----------- -------------- ----
+  624   6875.3376ms    0.9913ms       11.0181ms 1061.3553ms       7.7752ms {0109FB5F-BE4B-4B37-B5B4-3C360A0EE40B}
+    1     37.0083ms   37.0083ms       37.0083ms   37.0083ms      37.0083ms C:\ProgramData\Lumu\Agent\security\20261217225751
+    2     24.1122ms   10.0613ms       12.0561ms   14.0509ms      12.0561ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sqldadc703503f34559dcbb27e9880256284f907eb4.rrd
+    2     23.4311ms   10.9434ms       11.7155ms   12.4877ms      11.7155ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql46629f23bb62ed58466e1b6b8031b8a0f592d9e1.rrd
+    2     23.3075ms   10.1186ms       11.6537ms   13.1889ms      11.6537ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sqle329422698bb859821088340c25ef2eb2693e73b.rrd
+    2     23.1298ms    8.9419ms       11.5649ms   14.1879ms      11.5649ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sqlf0c24c8c5c036980a3f7d1c762e428088737042e.rrd
+    2     22.3800ms   10.9160ms       11.1900ms   11.4640ms      11.1900ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql661090e48a1c57a2eb408e02cd678b9c9bb88496.rrd
+    2     22.2827ms   10.8355ms       11.1413ms   11.4472ms      11.1413ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sqlf8a7d94ad24d4fc6348459408215df4f77f4cfe8.rrd
+    2     22.2015ms   10.6681ms       11.1007ms   11.5334ms      11.1007ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql0e4f617e073a1a31027b906de1140155e149fa7f.rrd
+    2     21.3800ms    9.5425ms       10.6900ms   11.8375ms      10.6900ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sqlf2cafb0b76778af2b445d01201c8066b5ed45fc8.rrd
+    2     21.3737ms   10.0695ms       10.6868ms   11.3042ms      10.6868ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql7fc1975bd2c5ecb28fe0beaeafa4bba9027393a0.rrd
+    2     21.3644ms    9.2061ms       10.6822ms   12.1583ms      10.6822ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql37a2f32e455c887a2ac6f5b17b89738aa88d9e45.rrd
+    2     21.3000ms   10.0697ms       10.6500ms   11.2303ms      10.6500ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql45cf5b1351d9e488b4c5fafb0e7885b2d382386c.rrd
+    2     21.2476ms   10.3753ms       10.6238ms   10.8723ms      10.6238ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql59324318b4d33191a2af22361df9d46f0c4685ea.rrd
+    2     21.1246ms    8.5401ms       10.5623ms   12.5845ms      10.5623ms C:\Java\ModulabWildFly\javamelody\modulab_ML-INT-01\sql77b88489e54e5232fae086e69cb66b973bf55b2e.rrd
+
+
+TopExtensions
+=============
+
+Count TotalDuration MinDuration AverageDuration MaxDuration MedianDuration Extension
+----- ------------- ----------- --------------- ----------- -------------- ---------
+  723   7234.7463ms    0.4357ms       10.0065ms 1061.3553ms       7.5740ms
+  418   3786.1952ms    6.2021ms        9.0578ms   14.1879ms       8.7703ms .rrd
+    1     13.4930ms   13.4930ms       13.4930ms   13.4930ms      13.4930ms .psd1
+   15     12.0040ms    0.3404ms        0.8002ms    1.1542ms       0.8975ms .dat
+    1      9.2144ms    9.2144ms        9.2144ms    9.2144ms       9.2144ms .4
+   28      7.8515ms    0.1174ms        0.2804ms    0.7718ms       0.2698ms .sys
+   19      6.1107ms    0.2116ms        0.3216ms    0.4045ms       0.3181ms .mun
+    2      3.5456ms    1.7255ms        1.7728ms    1.8201ms       1.7728ms .json
+    7      2.4489ms    0.1723ms        0.3498ms    0.4727ms       0.3731ms .log
+    8      1.6108ms    0.1080ms        0.2013ms    0.2919ms       0.2018ms .init
 
 
 
 
-
-Get-MpPerformanceReport -Path C:\defender_trace.etl -TopFiles 15 -TopExtensions 10
+PS C:\Windows\system32>
