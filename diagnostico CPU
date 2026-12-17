@@ -1,1 +1,6 @@
 
+
+
+
+
+Get-MpPerformanceReport -Path C:\defender_trace.etl -TopFiles 15 -TopExtensions 10
